@@ -1,83 +1,143 @@
 
-/* Application layout */
+/* ========================================
+   THE ENGINEER'S VOYAGE
+   GLOBAL APPLICATION LAYOUT
+   ======================================== */
 
-main {
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.app {
+  position: relative;
+
+  width: 100%;
+  min-height: 100vh;
+
+  background: #090909;
+  color: #ffffff;
+
+  overflow-x: clip;
+}
+
+
+/* ========================================
+   MAIN CONTENT
+   ======================================== */
+
+.main-content {
+  position: relative;
   width: 100%;
 }
 
-/* Navigation */
+.main-content > section {
+  position: relative;
+  width: 100%;
+}
 
-.brand-header {
+
+/* ========================================
+   GLOBAL NAVIGATION
+   ======================================== */
+
+.navbar {
   position: fixed;
-  z-index: 100;
+
   top: 0;
   left: 0;
 
-  width: 100%;
-  height: var(--navbar-height);
+  z-index: 100;
 
   display: flex;
   align-items: center;
   justify-content: space-between;
 
-  padding: 0 clamp(24px, 5vw, 64px);
+  width: 100%;
+  padding: 28px 3.7%;
 
   background: linear-gradient(
     to bottom,
-    #080808,
-    transparent
+    rgba(9, 9, 9, 0.95),
+    rgba(9, 9, 9, 0)
   );
 }
 
+.navbar-brand,
+.navbar-logo,
 .brand-name {
-  color: var(--color-primary);
-  font-size: 1.15rem;
+  color: #ffcc00;
+
+  font-size: 16px;
   font-weight: 700;
+  font-variant: small-caps;
   letter-spacing: 1px;
+
+  text-decoration: none;
 }
 
-.nav-edition {
-  color: var(--color-text-muted);
-  font-size: 0.65rem;
+.navbar-right,
+.navbar-label,
+.navbar-year {
+  color: #a3a3a3;
+
+  font-size: 10px;
+  font-weight: 400;
   letter-spacing: 3px;
 }
 
-/* Temporary projects section */
 
-.projects-placeholder {
-  min-height: 100svh;
+/* ========================================
+   TEXT SELECTION
+   ======================================== */
 
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-
-  gap: 24px;
-  background: var(--color-background);
-  text-align: center;
+::selection {
+  background: #ffcc00;
+  color: #090909;
 }
 
-.projects-placeholder p {
-  color: var(--color-primary);
-  font-size: 0.75rem;
-  letter-spacing: 4px;
+
+/* ========================================
+   SCROLLBAR
+   ======================================== */
+
+::-webkit-scrollbar {
+  width: 7px;
 }
 
-.projects-placeholder h2 {
-  color: var(--color-text);
-  font-size: clamp(3rem, 8vw, 7rem);
+::-webkit-scrollbar-track {
+  background: #090909;
 }
 
-.projects-placeholder span {
-  color: var(--color-text-muted);
+::-webkit-scrollbar-thumb {
+  background: #494949;
+  border-radius: 10px;
 }
 
-@media (max-width: 600px) {
-  .brand-name {
-    font-size: 0.95rem;
+::-webkit-scrollbar-thumb:hover {
+  background: #ffcc00;
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+   ======================================== */
+
+@media (max-width: 650px) {
+  .navbar {
+    padding: 22px 20px;
   }
 
-  .nav-edition {
-    display: none;
+  .navbar-brand,
+  .navbar-logo,
+  .brand-name {
+    font-size: 13px;
+  }
+
+  .navbar-right,
+  .navbar-label,
+  .navbar-year {
+    font-size: 8px;
+    letter-spacing: 1.5px;
   }
 }

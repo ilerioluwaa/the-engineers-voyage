@@ -1,27 +1,30 @@
 
 import Navbar from './components/Navbar';
+
 import Home from './pages/Home';
+import Projects from './pages/Projects';
 
 import './App.css';
 
 function App() {
   return (
-    <>
+    <div className="app">
+
+      {/* Global navigation */}
       <Navbar />
 
-      <main>
+      {/* Portfolio chapters */}
+      <main className="main-content">
+
+        {/* Prologue — Navigation */}
         <Home />
 
-        <section
-          id="projects"
-          className="projects-placeholder"
-        >
-          <p>02 / ILLUMINATION</p>
-          <h2>Projects</h2>
-          <span>The next chapter of the voyage.</span>
-        </section>
+        {/* Chapter 01 — Illumination */}
+        <Projects />
+
       </main>
-    </>
+
+    </div>
   );
 }
 
