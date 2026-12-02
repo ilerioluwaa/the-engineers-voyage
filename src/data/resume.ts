@@ -18,7 +18,7 @@ export interface ResumeEntry {
 export const resumeProfile = {
   name: 'Shalom Olúkúnlé',
   title: 'Software Engineer',
-  location: 'Maryland, United States',
+  location: 'United States',
 };
 
 export const resumeCategories: {
@@ -37,7 +37,7 @@ export const resumeEntries: ResumeEntry[] = [
     category: 'experience',
     title: 'IT Administrator / IT Support',
     organization: 'Amiable Access Healthcare',
-    location: 'Baltimore, Maryland',
+    location: 'United States',
     description:
       'Providing technical support and maintaining workplace technology in a healthcare environment.',
     responsibilities: [
@@ -80,7 +80,7 @@ export const resumeEntries: ResumeEntry[] = [
     category: 'education',
     title: 'Bachelor of Science in Computer Science',
     organization: 'University of Maryland Global Campus',
-    location: 'Maryland, United States',
+    location: 'Adelphi MD, United States',
     description:
       'Academic foundation in computer science, computational problem-solving, and software engineering.',
     responsibilities: [
