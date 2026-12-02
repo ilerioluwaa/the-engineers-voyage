@@ -1,0 +1,26 @@
+
+{
+  "id": "/",
+  "name": "Shalom Olúkúnlé | The Engineer's Voyage",
+  "short_name": "Engineer's Voyage",
+  "description": "The professional software engineering portfolio of Shalom Olúkúnlé.",
+  "lang": "en-US",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#090909",
+  "theme_color": "#090909",
+  "categories": [
+    "portfolio",
+    "education",
+    "technology"
+  ],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
