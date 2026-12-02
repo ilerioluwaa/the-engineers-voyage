@@ -1,7 +1,6 @@
 
 <!doctype html>
 <html lang="en">
-
   <head>
 
     <!-- Essential Metadata -->
@@ -42,6 +41,12 @@
       content="dark"
     />
 
+    <!-- Canonical URL -->
+
+    <link
+      rel="canonical"
+      href="https://the-engineers-voyage.vercel.app/"
+    />
 
     <!-- Website Branding -->
 
@@ -55,7 +60,6 @@
       rel="manifest"
       href="/site.webmanifest"
     />
-
 
     <!-- Open Graph Metadata -->
 
@@ -80,10 +84,29 @@
     />
 
     <meta
+      property="og:url"
+      content="https://the-engineers-voyage.vercel.app/"
+    />
+
+    <meta
+      property="og:image"
+      content="https://the-engineers-voyage.vercel.app/social-preview.png"
+    />
+
+    <meta
+      property="og:image:type"
+      content="image/png"
+    />
+
+    <meta
+      property="og:image:alt"
+      content="Shalom Olúkúnlé — Software Engineer. The Engineer's Voyage."
+    />
+
+    <meta
       property="og:locale"
       content="en_US"
     />
-
 
     <!-- X / Twitter Metadata -->
 
@@ -104,7 +127,7 @@
 
     <meta
       name="twitter:title"
-      content="Shalom Olúkúnlé | The Engineer's Voyage"
+      content="Shalom Olúkúnlé | Software Engineer"
     />
 
     <meta
@@ -112,6 +135,15 @@
       content="Software Engineering. Systems. Security. A journey of curiosity, discipline, and continuous development."
     />
 
+    <meta
+      name="twitter:image"
+      content="https://the-engineers-voyage.vercel.app/social-preview.png"
+    />
+
+    <meta
+      name="twitter:image:alt"
+      content="Shalom Olúkúnlé — Software Engineer."
+    />
 
     <!-- Structured Data -->
 
@@ -119,15 +151,31 @@
       {
         "@context": "https://schema.org",
         "@type": "Person",
+        "@id": "https://the-engineers-voyage.vercel.app/#person",
         "name": "Shalom Olúkúnlé",
         "alternateName": "Shalom Olukunle",
         "jobTitle": "Software Engineer",
+        "url": "https://the-engineers-voyage.vercel.app/",
         "description": "Computer science and software engineering professional with interests in systems engineering and cybersecurity.",
         "sameAs": [
           "https://github.com/ilerioluwaa",
           "https://www.linkedin.com/in/shalom-olukunle/",
           "https://x.com/Shalominioluwa_"
         ]
+      }
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "The Engineer's Voyage",
+        "url": "https://the-engineers-voyage.vercel.app/",
+        "description": "The professional software engineering portfolio of Shalom Olúkúnlé.",
+        "inLanguage": "en-US",
+        "author": {
+          "@id": "https://the-engineers-voyage.vercel.app/#person"
+        }
       }
     </script>
 
@@ -143,5 +191,4 @@
     ></script>
 
   </body>
-
 </html>

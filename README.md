@@ -6,6 +6,10 @@
 An interactive, nautical-themed software engineering
 portfolio by **Shalom Olúkúnlé**.
 
+## Live Website
+
+[Visit The Engineer's Voyage](https://the-engineers-voyage.vercel.app)
+
 *Rooted in heritage. Driven by curiosity. Guided by purpose.*
 
 ![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black)
