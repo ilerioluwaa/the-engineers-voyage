@@ -1,0 +1,511 @@
+
+/* ========================================
+   TECHNICAL SKILLS — MASTERY
+======================================== */
+
+.skills-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  padding: 100px 6% 60px;
+  overflow: hidden;
+  background: #090909;
+  color: #ffffff;
+}
+
+.skills-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+
+/* ========================================
+   AFRICAN DRUM WATERMARK
+======================================== */
+
+.skills-page .drum-watermark {
+  position: absolute;
+  right: -8%;
+  bottom: -15%;
+  width: clamp(350px, 55vw, 850px);
+  color: #ffcc00;
+  opacity: 0.065;
+  pointer-events: none;
+  user-select: none;
+  z-index: -1;
+}
+
+
+/* ========================================
+   CHAPTER HEADING
+======================================== */
+
+.skills-heading {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.skills-heading .chapter-label {
+  color: #ffcc00;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.skills-title {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(48px, 7vw, 100px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -3px;
+}
+
+
+/* ========================================
+   MECHANICAL GEARS
+======================================== */
+
+.skills-mechanism {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 280px;
+  margin: 20px 0;
+}
+
+.skills-mechanism::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(700px, 100%);
+  height: 450px;
+  transform: translate(-50%, -50%);
+
+  background: radial-gradient(
+    ellipse,
+    rgba(255, 204, 0, 0.07) 0%,
+    rgba(255, 204, 0, 0.025) 35%,
+    transparent 70%
+  );
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+.mechanical-gears {
+  position: relative;
+  width: clamp(220px, 30vw, 380px);
+  color: #ffcc00;
+
+  filter: drop-shadow(
+    0 0 18px rgba(255, 204, 0, 0.18)
+  );
+}
+
+.mechanical-gears-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.gear {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.gear-large {
+  animation: gear-clockwise 18s linear infinite;
+}
+
+.gear-small {
+  animation: gear-counterclockwise 12s linear infinite;
+}
+
+@keyframes gear-clockwise {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gear-counterclockwise {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+
+/* ========================================
+   SECTION INTRODUCTION
+======================================== */
+
+.skills-introduction {
+  max-width: 750px;
+  margin: 0 auto 60px;
+  text-align: center;
+}
+
+.skills-introduction h3 {
+  color: #ffffff;
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 500;
+  margin: 0 0 16px;
+}
+
+.skills-introduction p {
+  color: #999999;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.9;
+  margin: 0;
+}
+
+
+/* ========================================
+   SKILLS GRID
+======================================== */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  width: 100%;
+}
+
+
+/* ========================================
+   SKILL CARDS
+======================================== */
+
+.skill-card {
+  position: relative;
+  min-width: 0;
+  padding: 35px;
+  overflow: hidden;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 204, 0, 0.025),
+    rgba(18, 18, 18, 0.95)
+  );
+
+  border: 1px solid rgba(255, 204, 0, 0.16);
+  border-radius: 8px;
+
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 204, 0, 0.7);
+
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.4),
+    0 0 25px rgba(255, 204, 0, 0.06);
+}
+
+.skill-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+  color: #ffcc00;
+}
+
+.skill-number {
+  color: #b5a36b;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 3px;
+}
+
+.skill-category-title {
+  margin: 0 0 10px;
+  color: #ffffff;
+  font-size: clamp(20px, 2.5vw, 27px);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.skill-category-subtitle {
+  margin: 0 0 25px;
+  color: #888888;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+
+/* ========================================
+   INDIVIDUAL SKILLS
+======================================== */
+
+.skill-list {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.skill-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 17px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.skill-dot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  margin-top: 7px;
+  border-radius: 50%;
+  background: #ffcc00;
+
+  box-shadow: 0 0 8px rgba(255, 204, 0, 0.3);
+
+  transition: box-shadow 0.3s ease;
+}
+
+.skill-item:hover .skill-dot {
+  box-shadow: 0 0 14px rgba(255, 204, 0, 0.8);
+}
+
+.skill-information {
+  flex: 1;
+  min-width: 0;
+}
+
+.skill-name {
+  margin: 0 0 7px;
+  color: #e5e5e5;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+
+  transition: color 0.3s ease;
+}
+
+.skill-item:hover .skill-name {
+  color: #ffcc00;
+}
+
+.skill-description {
+  margin: 0;
+  color: #888888;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+
+/* ========================================
+   AREAS OF DEVELOPMENT
+======================================== */
+
+.skill-card-development {
+  grid-column: 1 / -1;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 204, 0, 0.055),
+    rgba(12, 12, 12, 0.95)
+  );
+
+  border-color: rgba(255, 204, 0, 0.25);
+}
+
+.skill-card-development .skill-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 35px;
+}
+
+.skill-card-development .skill-category-title {
+  color: #ffcc00;
+}
+
+
+/* ========================================
+   CHAPTER FOOTER
+======================================== */
+
+.skills-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 70px;
+  padding: 20px 0;
+}
+
+.skills-footer p {
+  margin: 0;
+  color: #888888;
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-align: center;
+  line-height: 1.8;
+}
+
+.skills-footer .chapter-line {
+  flex: 1;
+  max-width: 100px;
+  height: 1px;
+
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 204, 0, 0.5),
+    transparent
+  );
+}
+
+
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 1024px) {
+
+  .skills-page {
+    padding: 90px 5% 50px;
+  }
+
+  .skills-grid {
+    gap: 20px;
+  }
+
+  .skill-card {
+    padding: 28px;
+  }
+
+  .skill-card-development .skill-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 650px) {
+
+  .skills-page {
+    padding: 80px 20px 40px;
+  }
+
+  .skills-title {
+    font-size: 46px;
+    letter-spacing: -1.5px;
+  }
+
+  .skills-heading .chapter-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .skills-mechanism {
+    min-height: 200px;
+    margin: 10px 0;
+  }
+
+  .mechanical-gears {
+    width: 250px;
+    max-width: 90%;
+  }
+
+  .skills-introduction {
+    margin-bottom: 35px;
+  }
+
+  .skills-introduction h3 {
+    font-size: 23px;
+  }
+
+  .skills-introduction p {
+    font-size: 14px;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .skill-card {
+    padding: 25px;
+  }
+
+  .skill-card-development {
+    grid-column: auto;
+  }
+
+  .skill-card-development .skill-list {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-page .drum-watermark {
+    width: 450px;
+    right: -35%;
+    bottom: -3%;
+  }
+
+  .skills-footer {
+    margin-top: 40px;
+    gap: 12px;
+  }
+
+  .skills-footer p {
+    font-size: 11px;
+  }
+
+}
+
+
+/* ========================================
+   ACCESSIBILITY — REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .gear-large,
+  .gear-small {
+    animation: none;
+  }
+
+  .skill-card,
+  .skill-dot,
+  .skill-name {
+    transition: none;
+  }
+
+  .skill-card:hover {
+    transform: none;
+  }
+
+}
