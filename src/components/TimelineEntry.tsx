@@ -1,10 +1,8 @@
-
 import {
   Briefcase,
   GraduationCap,
   BookOpen,
   MapPin,
-  CalendarDays,
 } from 'lucide-react';
 
 import type { ResumeEntry } from '../data/resume';
@@ -40,11 +38,6 @@ function TimelineEntry({ entry }: TimelineEntryProps) {
           <span className="timeline-category">
             {entry.category}
           </span>
-
-          <div className="timeline-period">
-            <CalendarDays size={14} aria-hidden="true" />
-            <span>{entry.period}</span>
-          </div>
 
         </div>
 

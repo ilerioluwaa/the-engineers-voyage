@@ -2,8 +2,6 @@
 import { useEffect, useRef, useState } from 'react';
 
 import {
-  Download,
-  FileText,
   MapPin,
   LayoutGrid,
   GraduationCap,
@@ -121,28 +119,6 @@ function Resume() {
               <MapPin size={15} aria-hidden="true" />
               <span>{resumeProfile.location}</span>
             </div>
-
-          </div>
-
-          <div className="resume-download">
-
-            <FileText
-              className="resume-document-icon"
-              size={36}
-              strokeWidth={1.2}
-              aria-hidden="true"
-            />
-
-            <a
-              className="resume-download-button"
-              href={resumeProfile.resumeUrl}
-              download="Shalom_Olukunle.pdf"
-            >
-              <Download size={18} aria-hidden="true" />
-              Download Resume
-            </a>
-
-            <p>PDF DOCUMENT</p>
 
           </div>
 

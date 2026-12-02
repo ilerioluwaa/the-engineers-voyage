@@ -1,4 +1,3 @@
-
 export type ResumeCategory =
   | 'all'
   | 'education'
@@ -10,7 +9,6 @@ export interface ResumeEntry {
   category: Exclude<ResumeCategory, 'all'>;
   title: string;
   organization: string;
-  period: string;
   location: string;
   description: string;
   responsibilities: string[];
@@ -21,7 +19,6 @@ export const resumeProfile = {
   name: 'Shalom Olúkúnlé',
   title: 'Software Engineer',
   location: 'Maryland, United States',
-  resumeUrl: `${import.meta.env.BASE_URL}documents/Shalom_Olukunle.pdf`,
 };
 
 export const resumeCategories: {
@@ -40,7 +37,6 @@ export const resumeEntries: ResumeEntry[] = [
     category: 'experience',
     title: 'IT Administrator / IT Support',
     organization: 'Amiable Access Healthcare',
-    period: '2022 — Present',
     location: 'Baltimore, Maryland',
     description:
       'Providing technical support and maintaining workplace technology in a healthcare environment.',
@@ -63,7 +59,6 @@ export const resumeEntries: ResumeEntry[] = [
     category: 'experience',
     title: 'Rifleman (0311)',
     organization: 'United States Marine Corps',
-    period: 'March 2021 — Present',
     location: 'United States',
     description:
       'Military service grounded in discipline, accountability, teamwork, and operational readiness.',
@@ -85,7 +80,6 @@ export const resumeEntries: ResumeEntry[] = [
     category: 'education',
     title: 'Bachelor of Science in Computer Science',
     organization: 'University of Maryland Global Campus',
-    period: '2026',
     location: 'Maryland, United States',
     description:
       'Academic foundation in computer science, computational problem-solving, and software engineering.',
@@ -107,7 +101,6 @@ export const resumeEntries: ResumeEntry[] = [
     category: 'development',
     title: 'Software and Systems Engineering',
     organization: 'Independent Professional Development',
-    period: 'Ongoing',
     location: 'Independent Study',
     description:
       'Continuous development of practical software engineering and technical competencies.',
