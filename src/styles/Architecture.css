@@ -1,0 +1,765 @@
+
+/* ========================================
+   SOFTWARE ARCHITECTURE PAGE
+======================================== */
+
+.architecture-page {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100svh;
+  padding: 100px 6% 60px;
+  background: #090909;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.architecture-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+
+/* ========================================
+   AFRICAN DRUM WATERMARK
+======================================== */
+
+.architecture-page .drum-watermark {
+  position: absolute;
+  right: -8%;
+  bottom: -15%;
+  width: clamp(350px, 55vw, 850px);
+  color: #ffcc00;
+  opacity: 0.065;
+  pointer-events: none;
+  z-index: -1;
+}
+
+
+/* ========================================
+   CHAPTER HEADING
+======================================== */
+
+.architecture-heading {
+  text-align: center;
+}
+
+.architecture-heading .chapter-label {
+  color: #ffcc00;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.architecture-title {
+  color: #ffffff;
+  font-size: clamp(42px, 7vw, 100px);
+  font-weight: 700;
+  letter-spacing: -3px;
+  line-height: 1.1;
+  margin: 0;
+}
+
+
+/* ========================================
+   NAUTICAL COMPASS
+======================================== */
+
+.architecture-compass {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 340px;
+  margin: 25px 0;
+}
+
+.architecture-compass::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(800px, 100vw);
+  height: 600px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 204, 0, 0.075) 0%,
+    rgba(255, 204, 0, 0.025) 35%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+.nautical-compass {
+  position: relative;
+  width: clamp(230px, 30vw, 350px);
+  color: #ffcc00;
+  filter: drop-shadow(
+    0 0 15px rgba(255, 204, 0, 0.15)
+  );
+}
+
+.nautical-compass-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+
+/* ========================================
+   COMPASS NEEDLE ANIMATION
+======================================== */
+
+.compass-needle {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: compassDirection 8s ease-in-out infinite;
+}
+
+@keyframes compassDirection {
+  0% {
+    transform: rotate(-35deg);
+  }
+
+  25% {
+    transform: rotate(20deg);
+  }
+
+  50% {
+    transform: rotate(65deg);
+  }
+
+  75% {
+    transform: rotate(5deg);
+  }
+
+  100% {
+    transform: rotate(-35deg);
+  }
+}
+
+
+/* ========================================
+   CHAPTER INTRODUCTION
+======================================== */
+
+.architecture-introduction {
+  max-width: 750px;
+  margin: 0 auto 80px;
+  text-align: center;
+}
+
+.architecture-introduction h3 {
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 500;
+  color: #ffffff;
+  margin-bottom: 16px;
+}
+
+.architecture-introduction p {
+  color: #999999;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+
+/* ========================================
+   ARCHITECTURE SHOWCASE
+======================================== */
+
+.architecture-showcase {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto 100px;
+}
+
+.architecture-showcase-heading,
+.principles-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.architecture-eyebrow {
+  color: #ffcc00;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.architecture-showcase-heading h3,
+.principles-heading h3 {
+  color: #ffffff;
+  font-size: clamp(26px, 4vw, 45px);
+  font-weight: 600;
+  letter-spacing: -1px;
+  margin: 0 0 15px;
+}
+
+.architecture-showcase-heading > p:last-child,
+.principles-heading > p:last-child {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #999999;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+
+/* ========================================
+   INTERACTIVE DIAGRAM TABS
+======================================== */
+
+.architecture-tabs {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.architecture-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  flex: 1;
+
+  padding: 18px 22px;
+
+  background: #111111;
+  border: 1px solid rgba(255, 204, 0, 0.15);
+  border-radius: 6px;
+
+  color: #999999;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.architecture-tab svg {
+  flex-shrink: 0;
+}
+
+.architecture-tab:hover {
+  color: #ffcc00;
+  border-color: rgba(255, 204, 0, 0.5);
+  background: rgba(255, 204, 0, 0.04);
+  transform: translateY(-3px);
+}
+
+.architecture-tab-active {
+  color: #ffcc00;
+  border-color: #ffcc00;
+  background: rgba(255, 204, 0, 0.07);
+  box-shadow: 0 0 20px rgba(255, 204, 0, 0.06);
+}
+
+.architecture-tab:focus-visible {
+  outline: 2px solid #ffcc00;
+  outline-offset: 5px;
+}
+
+
+/* ========================================
+   ARCHITECTURE DIAGRAM PANEL
+======================================== */
+
+.architecture-panel {
+  min-width: 0;
+  padding: 40px;
+  background: linear-gradient(
+    145deg,
+    rgba(20, 20, 20, 0.98),
+    rgba(12, 12, 12, 0.95)
+  );
+  border: 1px solid rgba(255, 204, 0, 0.2);
+  border-radius: 8px;
+}
+
+.architecture-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 25px;
+  margin-bottom: 25px;
+}
+
+.architecture-project-label {
+  color: #ffcc00;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.architecture-panel-header h3 {
+  color: #ffffff;
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+.architecture-panel-subtitle {
+  color: #aaaaaa;
+  font-size: 14px;
+  margin: 0;
+}
+
+.architecture-status {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 204, 0, 0.3);
+  border-radius: 3px;
+  background: rgba(255, 204, 0, 0.04);
+  color: #ffcc00;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+}
+
+.architecture-description {
+  color: #999999;
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 850px;
+  margin-bottom: 35px;
+}
+
+
+/* ========================================
+   DIAGRAM VISUALIZATION
+======================================== */
+
+.architecture-visualization {
+  width: 100%;
+  min-width: 0;
+  padding: 30px 15px;
+  margin-bottom: 35px;
+
+  background-color: #0a0a0a;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 204, 0, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 204, 0, 0.025) 1px,
+      transparent 1px
+    );
+
+  background-size: 30px 30px;
+
+  border: 1px solid rgba(255, 204, 0, 0.08);
+  border-radius: 6px;
+
+  overflow-x: auto;
+
+  animation: diagramReveal 0.6s ease-out;
+}
+
+@keyframes diagramReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.system-architecture-diagram,
+.uml-diagram,
+.flowchart-diagram {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.system-architecture-diagram {
+  max-width: 800px;
+}
+
+.uml-diagram {
+  max-width: 1000px;
+}
+
+.flowchart-diagram {
+  max-width: 800px;
+}
+
+.architecture-diagram-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  flex-shrink: 0;
+}
+
+
+/* ========================================
+   ARCHITECTURE METADATA
+======================================== */
+
+.architecture-metadata {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255, 204, 0, 0.12);
+}
+
+.architecture-metadata-group h4 {
+  color: #dddddd;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.architecture-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.architecture-tag {
+  display: inline-block;
+  padding: 8px 12px;
+  color: #c9b76b;
+  font-size: 11px;
+  line-height: 1.4;
+  background: rgba(255, 204, 0, 0.035);
+  border: 1px solid rgba(255, 204, 0, 0.15);
+  border-radius: 4px;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.architecture-tag:hover {
+  color: #ffcc00;
+  border-color: rgba(255, 204, 0, 0.5);
+}
+
+
+/* ========================================
+   ENGINEERING DESIGN PRINCIPLES
+======================================== */
+
+.architecture-principles {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.principles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.principle-card {
+  position: relative;
+  min-width: 0;
+  min-height: 230px;
+  padding: 30px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(20, 20, 20, 0.95),
+    rgba(12, 12, 12, 0.9)
+  );
+
+  border: 1px solid rgba(255, 204, 0, 0.15);
+  border-radius: 8px;
+
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.principle-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 204, 0, 0.55);
+  box-shadow: 0 10px 35px rgba(255, 204, 0, 0.045);
+}
+
+.principle-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  color: #ffcc00;
+  margin-bottom: 28px;
+}
+
+.principle-card-header svg {
+  flex-shrink: 0;
+}
+
+.principle-number {
+  color: #b39a47;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
+.principle-card h4 {
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  transition: color 0.3s ease;
+}
+
+.principle-card:hover h4 {
+  color: #ffcc00;
+}
+
+.principle-card p {
+  color: #999999;
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+
+/* ========================================
+   CHAPTER FOOTER
+======================================== */
+
+.architecture-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin-top: 80px;
+  text-align: center;
+}
+
+.architecture-footer p {
+  color: #888888;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.architecture-footer .chapter-line {
+  display: block;
+  width: 70px;
+  height: 1px;
+  flex-shrink: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 204, 0, 0.5),
+    transparent
+  );
+}
+
+
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 1024px) {
+
+  .architecture-page {
+    padding: 90px 5% 60px;
+  }
+
+  .architecture-panel {
+    padding: 30px;
+  }
+
+  .principles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .architecture-tab {
+    padding: 16px;
+    font-size: 12px;
+  }
+
+  .architecture-compass {
+    min-height: 300px;
+  }
+
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 650px) {
+
+  .architecture-page {
+    padding: 85px 20px 45px;
+  }
+
+  .architecture-title {
+    font-size: clamp(36px, 10vw, 55px);
+    letter-spacing: -1.5px;
+    overflow-wrap: anywhere;
+  }
+
+  .architecture-heading .chapter-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .architecture-compass {
+    min-height: 260px;
+    margin: 20px 0;
+  }
+
+  .nautical-compass {
+    width: 230px;
+    max-width: 100%;
+  }
+
+  .architecture-introduction {
+    margin-bottom: 60px;
+  }
+
+  .architecture-introduction p {
+    font-size: 13px;
+  }
+
+  .architecture-showcase {
+    margin-bottom: 65px;
+  }
+
+  .architecture-tabs {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .architecture-tab {
+    width: 100%;
+    padding: 15px;
+    justify-content: flex-start;
+  }
+
+  .architecture-panel {
+    padding: 20px;
+  }
+
+  .architecture-panel-header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .architecture-description {
+    font-size: 13px;
+  }
+
+  .architecture-visualization {
+    padding: 15px 10px;
+  }
+
+  .system-architecture-diagram,
+  .flowchart-diagram {
+    min-width: 520px;
+  }
+
+  .uml-diagram {
+    min-width: 680px;
+  }
+
+  .architecture-tags {
+    gap: 7px;
+  }
+
+  .architecture-tag {
+    padding: 6px 9px;
+    font-size: 10px;
+  }
+
+  .principles-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .principle-card {
+    padding: 25px;
+    min-height: auto;
+  }
+
+  .principle-card h4 {
+    font-size: 19px;
+  }
+
+  .architecture-footer {
+    margin-top: 50px;
+    gap: 12px;
+  }
+
+  .architecture-footer .chapter-line {
+    width: 25px;
+  }
+
+  .architecture-footer p {
+    font-size: 11px;
+  }
+
+  .architecture-page .drum-watermark {
+    width: 450px;
+    right: -35%;
+    bottom: -2%;
+  }
+
+}
+
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .compass-needle,
+  .architecture-visualization {
+    animation: none;
+  }
+
+  .architecture-tab,
+  .architecture-tag,
+  .principle-card,
+  .principle-card h4 {
+    transition: none;
+  }
+
+  .architecture-tab:hover,
+  .principle-card:hover {
+    transform: none;
+  }
+
+}

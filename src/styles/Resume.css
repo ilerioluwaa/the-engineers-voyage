@@ -1,0 +1,869 @@
+
+/* ========================================
+   RESUME PAGE
+======================================== */
+
+.resume-page {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100svh;
+  padding: 100px 6% 60px;
+  background: #090909;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.resume-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+
+/* ========================================
+   AFRICAN DRUM WATERMARK
+======================================== */
+
+.resume-page .drum-watermark {
+  position: absolute;
+  right: -8%;
+  bottom: -15%;
+  width: clamp(350px, 55vw, 850px);
+  color: #ffcc00;
+  opacity: 0.065;
+  pointer-events: none;
+  z-index: -1;
+}
+
+
+/* ========================================
+   CHAPTER HEADING
+======================================== */
+
+.resume-heading {
+  text-align: center;
+}
+
+.resume-heading .chapter-label {
+  color: #ffcc00;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.resume-title {
+  color: #ffffff;
+  font-size: clamp(48px, 7vw, 100px);
+  font-weight: 700;
+  letter-spacing: -3px;
+  line-height: 1.1;
+  margin: 0;
+}
+
+
+/* ========================================
+   CAPTAIN'S LOGBOOK
+======================================== */
+
+.resume-logbook {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 320px;
+  margin: 25px 0;
+}
+
+.resume-logbook::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(900px, 100vw);
+  height: 600px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 204, 0, 0.09),
+    rgba(255, 204, 0, 0.025) 35%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+.captains-log {
+  width: clamp(250px, 35vw, 450px);
+  color: #ffcc00;
+  filter: drop-shadow(
+    0 0 18px rgba(255, 204, 0, 0.15)
+  );
+  animation: logbookFloat 6s ease-in-out infinite;
+}
+
+.captains-log-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+@keyframes logbookFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+
+/* ========================================
+   PAGE TURNING ANIMATION
+======================================== */
+
+.logbook-turning-page {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: logbookPageTurn 9s ease-in-out infinite;
+}
+
+@keyframes logbookPageTurn {
+  0%,
+  15% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+
+  25% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+
+  45% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+
+  65% {
+    transform: scaleX(-1);
+    opacity: 1;
+  }
+
+  75%,
+  100% {
+    transform: scaleX(-1);
+    opacity: 0;
+  }
+}
+
+.logbook-bookmark {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: bookmarkMovement 5s ease-in-out infinite;
+}
+
+@keyframes bookmarkMovement {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+
+/* ========================================
+   CHAPTER INTRODUCTION
+======================================== */
+
+.resume-introduction {
+  max-width: 750px;
+  margin: 0 auto 70px;
+  text-align: center;
+}
+
+.resume-introduction h3 {
+  color: #ffffff;
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.resume-introduction p {
+  color: #999999;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+
+/* ========================================
+   PROFESSIONAL PROFILE
+======================================== */
+
+.resume-profile {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 35px;
+  max-width: 1100px;
+  margin: 0 auto 100px;
+  padding: 45px;
+
+  background: linear-gradient(
+    145deg,
+    #151515,
+    #0c0c0c
+  );
+
+  border: 1px solid rgba(255, 204, 0, 0.22);
+  border-radius: 8px;
+}
+
+.resume-eyebrow {
+  color: #ffcc00;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.resume-profile-name {
+  color: #ffffff;
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 700;
+  font-variant: small-caps;
+  letter-spacing: 1px;
+  margin: 0 0 12px;
+}
+
+.resume-profile-title {
+  color: #ffcc00;
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 18px;
+}
+
+.resume-profile-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #999999;
+  font-size: 13px;
+}
+
+.resume-profile-location svg {
+  color: #b39a47;
+}
+
+
+/* ========================================
+   RESUME DOWNLOAD
+======================================== */
+
+.resume-download {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.resume-document-icon {
+  color: #ffcc00;
+  opacity: 0.7;
+}
+
+.resume-download-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  padding: 16px 25px;
+
+  color: #ffcc00;
+  background: rgba(255, 204, 0, 0.04);
+
+  border: 1px solid #ffcc00;
+  border-radius: 5px;
+
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.resume-download-button:hover {
+  color: #090909;
+  background: #ffcc00;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 25px rgba(255, 204, 0, 0.15);
+}
+
+.resume-download-button:focus-visible {
+  outline: 2px solid #ffcc00;
+  outline-offset: 5px;
+}
+
+.resume-download p {
+  color: #777777;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+
+/* ========================================
+   PROFESSIONAL JOURNEY
+======================================== */
+
+.resume-journey {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.resume-journey-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.resume-journey-heading h3 {
+  color: #ffffff;
+  font-size: clamp(26px, 4vw, 45px);
+  font-weight: 600;
+  letter-spacing: -1px;
+  margin-bottom: 15px;
+}
+
+.resume-journey-heading > p:last-child {
+  color: #999999;
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+
+/* ========================================
+   CATEGORY FILTERS
+======================================== */
+
+.resume-filters {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.resume-filter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex: 1;
+
+  padding: 16px 20px;
+
+  color: #999999;
+  background: #111111;
+
+  border: 1px solid rgba(255, 204, 0, 0.15);
+  border-radius: 5px;
+
+  font-family: inherit;
+  font-size: 13px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.resume-filter:hover {
+  color: #ffcc00;
+  border-color: rgba(255, 204, 0, 0.5);
+  transform: translateY(-3px);
+}
+
+.resume-filter-active {
+  color: #ffcc00;
+  background: rgba(255, 204, 0, 0.07);
+  border-color: #ffcc00;
+}
+
+.resume-filter:focus-visible {
+  outline: 2px solid #ffcc00;
+  outline-offset: 4px;
+}
+
+.resume-results {
+  color: #888888;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-bottom: 25px;
+}
+
+
+/* ========================================
+   PROFESSIONAL TIMELINE
+======================================== */
+
+.resume-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding-left: 60px;
+  margin-left: 20px;
+}
+
+.resume-timeline::before {
+  content: '';
+  position: absolute;
+  top: 25px;
+  bottom: 25px;
+  left: 0;
+  width: 1px;
+
+  background: linear-gradient(
+    to bottom,
+    #ffcc00,
+    rgba(255, 204, 0, 0.35),
+    rgba(255, 204, 0, 0.1)
+  );
+}
+
+.timeline-entry {
+  position: relative;
+  min-width: 0;
+  animation: timelineReveal 0.6s ease-out both;
+}
+
+.timeline-entry:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.timeline-entry:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.timeline-entry:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+@keyframes timelineReveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.timeline-marker {
+  position: absolute;
+  top: 25px;
+  left: -80px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+
+  color: #ffcc00;
+  background: #111111;
+
+  border: 1px solid #ffcc00;
+  border-radius: 50%;
+
+  box-shadow: 0 0 15px rgba(255, 204, 0, 0.12);
+}
+
+
+/* ========================================
+   TIMELINE CARDS
+======================================== */
+
+.timeline-card {
+  min-width: 0;
+  padding: 35px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(20, 20, 20, 0.98),
+    rgba(12, 12, 12, 0.95)
+  );
+
+  border: 1px solid rgba(255, 204, 0, 0.15);
+  border-radius: 8px;
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.timeline-card:hover {
+  border-color: rgba(255, 204, 0, 0.5);
+  box-shadow: 0 10px 30px rgba(255, 204, 0, 0.04);
+}
+
+.timeline-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.timeline-category {
+  color: #ffcc00;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.timeline-period {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #b39a47;
+  font-size: 12px;
+}
+
+.timeline-title {
+  color: #ffffff;
+  font-size: clamp(20px, 3vw, 29px);
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0 0 8px;
+}
+
+.timeline-organization {
+  color: #ffcc00;
+  font-size: 15px;
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+
+.timeline-location {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #888888;
+  font-size: 12px;
+  margin-bottom: 22px;
+}
+
+.timeline-description {
+  color: #b0b0b0;
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 22px;
+}
+
+
+/* ========================================
+   RESPONSIBILITIES
+======================================== */
+
+.timeline-responsibilities {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 25px;
+}
+
+.timeline-responsibilities li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: #999999;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.timeline-bullet {
+  flex-shrink: 0;
+  width: 5px;
+  height: 5px;
+  margin-top: 9px;
+  background: #ffcc00;
+  border-radius: 50%;
+}
+
+
+/* ========================================
+   TECHNOLOGY TAGS
+======================================== */
+
+.timeline-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 204, 0, 0.1);
+}
+
+.timeline-tag {
+  padding: 7px 11px;
+  color: #c9b76b;
+  font-size: 11px;
+  line-height: 1.4;
+
+  background: rgba(255, 204, 0, 0.035);
+  border: 1px solid rgba(255, 204, 0, 0.15);
+  border-radius: 4px;
+}
+
+
+/* ========================================
+   CHAPTER FOOTER
+======================================== */
+
+.resume-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin-top: 80px;
+  text-align: center;
+}
+
+.resume-footer p {
+  color: #888888;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.resume-footer .chapter-line {
+  width: 70px;
+  height: 1px;
+  flex-shrink: 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 204, 0, 0.5),
+    transparent
+  );
+}
+
+
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 1024px) {
+
+  .resume-page {
+    padding: 90px 5% 60px;
+  }
+
+  .resume-profile {
+    padding: 35px;
+  }
+
+  .resume-filter {
+    padding: 14px;
+    font-size: 12px;
+  }
+
+  .timeline-card {
+    padding: 30px;
+  }
+
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 650px) {
+
+  .resume-page {
+    padding: 85px 20px 45px;
+  }
+
+  .resume-title {
+    font-size: clamp(40px, 10vw, 60px);
+    letter-spacing: -1.5px;
+  }
+
+  .resume-heading .chapter-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .resume-logbook {
+    min-height: 240px;
+    margin: 15px 0;
+  }
+
+  .captains-log {
+    width: 280px;
+    max-width: 100%;
+  }
+
+  .resume-introduction {
+    margin-bottom: 50px;
+  }
+
+  .resume-introduction p {
+    font-size: 13px;
+  }
+
+  .resume-profile {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px;
+    margin-bottom: 65px;
+  }
+
+  .resume-profile-location {
+    justify-content: center;
+  }
+
+  .resume-profile-name {
+    font-size: 30px;
+  }
+
+  .resume-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .resume-filter {
+    padding: 14px 10px;
+  }
+
+  .resume-timeline {
+    margin-left: 12px;
+    padding-left: 30px;
+    gap: 20px;
+  }
+
+  .timeline-marker {
+    width: 26px;
+    height: 26px;
+    left: -43px;
+    top: 22px;
+  }
+
+  .timeline-marker svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .timeline-card {
+    padding: 22px 18px;
+  }
+
+  .timeline-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .timeline-title {
+    font-size: 20px;
+  }
+
+  .timeline-organization {
+    font-size: 13px;
+  }
+
+  .timeline-description {
+    font-size: 13px;
+  }
+
+  .timeline-responsibilities li {
+    font-size: 12px;
+  }
+
+  .timeline-tag {
+    font-size: 10px;
+    padding: 6px 8px;
+  }
+
+  .resume-footer {
+    margin-top: 50px;
+    gap: 12px;
+  }
+
+  .resume-footer .chapter-line {
+    width: 25px;
+  }
+
+  .resume-footer p {
+    font-size: 11px;
+  }
+
+  .resume-page .drum-watermark {
+    width: 450px;
+    right: -35%;
+    bottom: -2%;
+  }
+
+}
+
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .captains-log,
+  .logbook-turning-page,
+  .logbook-bookmark,
+  .timeline-entry {
+    animation: none;
+  }
+
+  .logbook-turning-page {
+    opacity: 0;
+  }
+
+  .resume-download-button,
+  .resume-filter,
+  .timeline-card {
+    transition: none;
+  }
+
+  .resume-download-button:hover,
+  .resume-filter:hover {
+    transform: none;
+  }
+
+}
