@@ -1,8 +1,7 @@
 
 /* ========================================
-   THE ENGINEER'S VOYAGE
-   GLOBAL APPLICATION LAYOUT
-   ======================================== */
+   APPLICATION LAYOUT
+======================================== */
 
 #root {
   width: 100%;
@@ -11,20 +10,12 @@
 
 .app {
   position: relative;
-
   width: 100%;
   min-height: 100vh;
-
   background: #090909;
   color: #ffffff;
-
   overflow-x: clip;
 }
-
-
-/* ========================================
-   MAIN CONTENT
-   ======================================== */
 
 .main-content {
   position: relative;
@@ -38,58 +29,200 @@
 
 
 /* ========================================
-   GLOBAL NAVIGATION
-   ======================================== */
+   GLOBAL NAVIGATION BAR
+======================================== */
 
 .navbar {
   position: fixed;
-
   top: 0;
   left: 0;
-
-  z-index: 100;
+  z-index: 1000;
 
   display: flex;
   align-items: center;
   justify-content: space-between;
 
+  box-sizing: border-box;
   width: 100%;
-  padding: 28px 3.7%;
+  min-height: 80px;
+  padding: 24px 3.7%;
 
   background: linear-gradient(
     to bottom,
     rgba(9, 9, 9, 0.95),
     rgba(9, 9, 9, 0)
   );
+
+  border-bottom: 1px solid transparent;
+
+  transition:
+    background 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
-.navbar-brand,
-.navbar-logo,
-.brand-name {
+
+/* ========================================
+   SCROLLED NAVIGATION
+======================================== */
+
+.navbar-scrolled {
+  background: rgba(9, 9, 9, 0.92);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border-bottom: 1px solid
+    rgba(255, 204, 0, 0.12);
+
+  box-shadow:
+    0 5px 25px rgba(0, 0, 0, 0.25);
+}
+
+
+/* ========================================
+   PERSONAL BRANDING
+======================================== */
+
+.navbar-brand {
+  flex-shrink: 0;
+
   color: #ffcc00;
 
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
   font-variant: small-caps;
-  letter-spacing: 1px;
 
+  letter-spacing: 1px;
   text-decoration: none;
+  white-space: nowrap;
+
+  transition:
+    color 0.3s ease,
+    text-shadow 0.3s ease;
 }
 
-.navbar-right,
-.navbar-label,
-.navbar-year {
-  color: #a3a3a3;
+.navbar-brand:hover {
+  color: #ffdd44;
 
-  font-size: 10px;
-  font-weight: 400;
-  letter-spacing: 3px;
+  text-shadow:
+    0 0 15px rgba(255, 204, 0, 0.25);
+}
+
+
+/* ========================================
+   DESKTOP NAVIGATION LINKS
+======================================== */
+
+.navbar-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: clamp(18px, 2.3vw, 36px);
+}
+
+.navbar-link {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+
+  padding: 8px 0;
+
+  color: #b5b5b5;
+
+  font-size: 12px;
+  font-weight: 500;
+
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition: color 0.3s ease;
+}
+
+.navbar-link:hover {
+  color: #ffcc00;
+}
+
+
+/* ========================================
+   NAVIGATION UNDERLINE
+======================================== */
+
+.navbar-link::after {
+  content: '';
+
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  height: 1px;
+
+  background: #ffcc00;
+
+  transform: scaleX(0);
+  transform-origin: center;
+
+  transition: transform 0.3s ease;
+}
+
+.navbar-link:hover::after {
+  transform: scaleX(1);
+}
+
+
+/* ========================================
+   ACTIVE NAVIGATION LINK
+======================================== */
+
+.navbar-link-active {
+  color: #ffcc00;
+}
+
+.navbar-link-active::after {
+  transform: scaleX(1);
+}
+
+
+/* ========================================
+   MOBILE MENU BUTTON
+======================================== */
+
+.navbar-menu-button {
+  display: none;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 5px;
+
+  background: transparent;
+  color: #ffcc00;
+
+  border: none;
+
+  cursor: pointer;
+}
+
+
+/* ========================================
+   KEYBOARD ACCESSIBILITY
+======================================== */
+
+.navbar a:focus-visible,
+.navbar button:focus-visible {
+  outline: 2px solid #ffcc00;
+  outline-offset: 6px;
+  border-radius: 2px;
 }
 
 
 /* ========================================
    TEXT SELECTION
-   ======================================== */
+======================================== */
 
 ::selection {
   background: #ffcc00;
@@ -98,8 +231,8 @@
 
 
 /* ========================================
-   SCROLLBAR
-   ======================================== */
+   CUSTOM SCROLLBAR
+======================================== */
 
 ::-webkit-scrollbar {
   width: 7px;
@@ -120,24 +253,151 @@
 
 
 /* ========================================
-   MOBILE RESPONSIVENESS
-   ======================================== */
+   TABLET RESPONSIVENESS
+======================================== */
 
-@media (max-width: 650px) {
+@media (max-width: 1100px) {
   .navbar {
-    padding: 22px 20px;
+    padding: 22px 3%;
   }
 
-  .navbar-brand,
-  .navbar-logo,
-  .brand-name {
+  .navbar-brand {
+    font-size: 15px;
+  }
+
+  .navbar-navigation {
+    gap: 18px;
+  }
+
+  .navbar-link {
+    font-size: 11px;
+    letter-spacing: 0.2px;
+  }
+}
+
+
+/* ========================================
+   MOBILE NAVIGATION
+======================================== */
+
+@media (max-width: 900px) {
+  .navbar {
+    min-height: 72px;
+    padding: 20px 5%;
+  }
+
+  .navbar-brand {
+    font-size: 16px;
+  }
+
+  .navbar-menu-button {
+    display: flex;
+  }
+
+  .navbar-navigation {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: stretch;
+    justify-content: flex-start;
+
+    gap: 0;
+    padding: 12px 6% 25px;
+
+    background: rgba(9, 9, 9, 0.98);
+
+    border-bottom: 1px solid
+      rgba(255, 204, 0, 0.2);
+
+    box-shadow:
+      0 20px 40px rgba(0, 0, 0, 0.35);
+
+    max-height: calc(100dvh - 72px);
+    overflow-y: auto;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(-12px);
+
+    transition:
+      opacity 0.3s ease,
+      visibility 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  .navbar-navigation-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0);
+  }
+
+  .navbar-link {
+    display: flex;
+
+    padding: 18px 5px;
+
+    font-size: 14px;
+    letter-spacing: 1px;
+
+    border-bottom: 1px solid
+      rgba(255, 255, 255, 0.06);
+  }
+
+  .navbar-link::after {
+    display: none;
+  }
+
+  .navbar-link-active {
+    color: #ffcc00;
+    padding-left: 15px;
+
+    border-left: 2px solid #ffcc00;
+
+    background:
+      rgba(255, 204, 0, 0.025);
+  }
+}
+
+
+/* ========================================
+   SMALL MOBILE SCREENS
+======================================== */
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 18px 20px;
+  }
+
+  .navbar-brand {
+    font-size: 14px;
+    letter-spacing: 0.7px;
+  }
+
+  .navbar-link {
     font-size: 13px;
   }
+}
 
-  .navbar-right,
-  .navbar-label,
-  .navbar-year {
-    font-size: 8px;
-    letter-spacing: 1.5px;
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar,
+  .navbar-brand,
+  .navbar-link,
+  .navbar-link::after,
+  .navbar-navigation {
+    transition: none;
   }
 }
